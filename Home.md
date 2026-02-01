@@ -1,170 +1,122 @@
 # AkaStack
-**Enterprise-grade development environment**
----
+## Enterprise-grade development & learning environment
+### Executive summary
+AkaStack is a production-oriented development box designed to provide teams and learners with a stable, reproducible, and scalable environment for modern web applications.
 
-## Executive summary
+It is the reference stack used for onboarding our students. It is not designed as a simple demo, but as a professional foundation that simulates production conditions and teaches:
 
-**AkaStack** is a **production-oriented development box** designed to provide teams with a **stable, reproducible and scalable** environment for modern web applications.
+* Collaborative workflows (Gitflow, CI/CD).
 
-It is not a demo stack, nor a quick local setup.  
-It is a **professional foundation** meant to support:
+* Strict Separation of Concerns (SoC).
 
-- serious development workflows
-- team onboarding
-- long-lived projects
-- pre-production parity
+* Management of long-lived projects.
 
-The box enforces **clear separation of concerns**, **process supervision**, and **operational discipline** from day one.
+* Environmental parity (Dev/Staging/Prod).
 
----
+### Dual-Path Learning Methodology
+AkaStack uniquely offers two distinct virtualization approaches. This dual-path architecture is intentionally designed for pedagogical excellence:
+
+* **Vagrant Approach (Low-Level Mastery):** Utilizes Shell provisioning scripts and Ansible. This path allows students to understand the "bare metal" of Linux administration, manual service orchestration, and configuration management. Mastering this level ensures the ability to operate in any legacy or highly customized environment.
+
+* **Docker Approach (Modern Industry Standards):** Utilizes containerization and Docker Compose. This path aligns with current industry best practices for microservices, portability, and cloud-native deployment.
+
+By mastering both, students bridge the gap between understanding how things work (infrastructure fundamentals) and how things are deployed (modern DevOps automation).
 
 ## What this box provides
+AkaStack delivers a Full-Stack environment based on proven industry standards, capable of hosting any modern framework.
 
-AkaStack delivers a **full-stack, production-like environment** based on proven standards:
+### Core stack (Framework Agnostic)
+* Apache – Single HTTP entry point, SSL management, and Reverse Proxy.
 
-### Core stack
-- **Apache** – single HTTP entry point, reverse proxy
-- **Laravel** – backend API & admin panel (PHP-FPM)
-- **Next.js** – frontend application
-- **MariaDB** – relational database
-- **MongoDB** – NoSQL database
-- **Redis** – cache & queue backend
+* Backend Service – API server and business logic (compatible with PHP, Node.js, Python, Go, etc.).
+
+* Frontend Service – Modern UI (compatible with React, Vue, Angular, Svelte, etc.).
+
+* Relational Database – Structured data storage (MariaDB).
+
+* NoSQL Database – Document-oriented data storage (MongoDB).
+
+* Caching & Queuing – Cache management and background task queuing (Redis).
 
 ### Process management
-- **Supervisor** – PHP/Laravel background processes
-- **PM2** – Node.js / Next.js runtime management
+* Supervisor – Supervision of background processes (queues, workers).
+
+* PM2 – Runtime management for JavaScript/SSR services.
 
 ### Tooling & observability
-- **Laravel Horizon** – queue monitoring & control
-- **Swagger UI** – API documentation
-- **MailHog** – email testing
-- **phpMyAdmin** – database access (dev only)
+* API Documentation – Test interface and entry-point documentation (Swagger UI).
 
-### Quality & automation
-- **GitHub Actions CI**
-- Automated tests & static analysis
-- Versioning, release and changelog tooling
+* MailHog – Interception and testing of local email flows.
 
----
+* Database Administration – Simplified data access (phpMyAdmin / Mongo Express).
 
-## Architecture philosophy
+* Quality & automation
+* GitHub Actions CI – Automated validation on every commit.
 
-This box follows a few non-negotiable principles:
+* Static Analysis – Integrated linters and code analyzers.
 
-- **One responsibility per service**
-- **No manual background processes**
-- **No dev shortcuts leaking into production**
-- **Single source of truth for configuration**
-- **Infrastructure separated from application code**
+* Versioning Tooling – Automated releases and CHANGELOG generation.
 
-High-level flow:
+### Architecture philosophy
+This box enforces non-negotiable engineering principles:
+
+* One responsibility per service: Every component is isolated.
+
+* No manual background processes: Every process must be supervised.
+
+* Production Parity: No development shortcuts allowed to leak into production.
+
+* Infrastructure separation: Application code and server configuration live in separate lifecycles.
+
+## High-level flow:
 ```text
 Browser
 ↓
 Apache (reverse proxy)
-├── (domain.tld) → This file (README)
-├── www.(domain.tld) →  Next.js Front(PM2)
-├── back.(domain.tld) → Laravel Front 
-├── back.(domain.tld)/admin → Laravel Back (Filament)
-├── back.(domain.tld)/api → Laravel Api Platform 
-├── back.(domain.tld)/horizon → Queue monitoring
+├── (domain.tld) → Documentation & Infra status
+├── www.(domain.tld) → Client Application (Frontend)
+├── back.(domain.tld) → Client Application (Backend)
+├── api.(domain.tld) → Business Logic (Backend API)
 ├── swagger.(domain.tld) → API documentation
 ├── *.(domain.tld)/phpmyadmin → MariaDb administration
-├── mongo.(domain.tld) → MongoDb administration
-├── mail.(domain.tld) → Mail monitoring
+├── mongo.(domain.tld) → NoSQL DB Management
+├── mail.(domain.tld) → Email testing interface
 ```
 
----
-
 ## Repository responsibilities
+This repository is the heart of orchestration. It does not contain business code, but the infrastructure intelligence:
 
-This repository focuses on **infrastructure and orchestration**.
+* Vagrant / VirtualBox & Docker configuration.
 
-It is designed to host:
-- Vagrant configuration
-- provisioning scripts
-- service configuration
-- documentation entry points
+* Automated provisioning scripts (Shell & Ansible).
 
-Application code (backend & frontend) lives in **dedicated repositories**, typically integrated as Git submodules.
+* Service configuration (Apache, Redis, etc.).
 
-This separation allows:
-- independent versioning
-- clearer CI pipelines
-- cleaner ownership boundaries
+* Operational documentation and onboarding guides.
 
-
-
-### What you will find there
-- architecture details
-- service responsibilities
-- operational runbooks
-- onboarding guides
-- development workflows
-- release & versioning policy
-
-👉 The documentation is intentionally **kept outside the README** to remain structured, versioned and extensible.
-
----
-
-## Versioning & releases
-
-- The project follows **Semantic Versioning**
-- The current version is defined in a single `VERSION` file
-- Releases are tagged and documented automatically
-- A generated `CHANGELOG.md` tracks all notable changes
-
-This ensures:
-- traceability
-- reproducibility
-- CI alignment
-- team-wide clarity
-
----
+Applications (Frontend & Backend) are integrated via dedicated repositories (typically as Git submodules), allowing for independent versioning and distinct CI pipelines.
 
 ## CI / Quality gates
+Continuous Integration is enforced via GitHub Actions to guarantee stack stability:
 
-Continuous Integration is handled via **GitHub Actions** and enforces:
+* Static analysis of provisioning code and Ansible playbooks.
 
-- backend tests & static analysis
-- frontend linting & build
-- submodule consistency
-- fail-fast feedback
+* Verification of submodule consistency.
 
-No change is considered acceptable without passing CI.
+* Service integration tests.
 
----
-
-## What this box is not
-
-To avoid ambiguity, AkaStack is **not**:
-- a quick local demo
-- a Docker playground
-- a one-off dev machine
-- a framework tutorial
-
-It is an **engineering asset**, not a shortcut.
-
----
+* Fail-fast feedback: No change is validated if it breaks the environment for the team or students.
 
 ## Intended audience
+AkaStack is the preferred tool for:
 
-AkaStack designed for:
+* Our Students: To learn how to handle a complex stack from the ground up, moving from low-level scripts to high-level containerization.
 
-- engineering teams
-- technical leads
-- training & certification platforms
-- SaaS and API-first projects
-- organizations requiring reproducibility and auditability
+* Technical Leads: To ensure consistency across all developer workstations.
 
-It assumes **basic familiarity with Git, Linux and web stacks**.
-
-
----
+* Organizations: Requiring total traceability and reproducibility of their environments.
 
 ## License
+This project is distributed under the MIT License.
 
-This project is distributed under the **MIT License**.  
-You are free to use, modify and share it.
-
-
+You are free to use, modify, and share it.
