@@ -1,74 +1,68 @@
 # AkaStack
-## Enterprise-grade development & learning environment
-### Executive summary
-AkaStack is a production-oriented development box designed to provide teams and learners with a stable, reproducible, and scalable environment for modern web applications.
+## Environnement de développement et d'apprentissage de niveau entreprise (Enterprise-grade)
+### Résumé exécutif
+AkaStack est une "dev box" orientée production, conçue pour offrir aux équipes et aux apprenants un environnement stable, reproductible et évolutif pour les applications web modernes.
 
-It is the reference stack used for onboarding our students. It is not designed as a simple demo, but as a professional foundation that simulates production conditions and teaches:
+Il s'agit de la stack de référence utilisée pour l'onboarding de nos étudiants. Elle n'est pas conçue comme une simple démo, mais comme une fondation professionnelle qui simule les conditions de production et enseigne :
 
-* Collaborative workflows (Gitflow, CI/CD).
+* **Les workflows collaboratifs** (Gitflow, CI/CD).
 
-* Strict Separation of Concerns (SoC).
+* **La séparation stricte des responsabilités** (SoC - Separation of Concerns).
 
-* Management of long-lived projects.
+* **La gestion de projets pérennes.**
 
-* Environmental parity (Dev/Staging/Prod).
+* **La parité des environnements** (Dev/Staging/Prod).
 
-### Dual-Path Learning Methodology
-AkaStack uniquely offers two distinct virtualization approaches. This dual-path architecture is intentionally designed for pedagogical excellence:
+### Méthodologie d'apprentissage Dual-Path 
+AkaStack propose deux approches de virtualisation distinctes. Cette architecture à double voie est intentionnellement conçue pour l'excellence pédagogique :
 
-* **Vagrant Approach (Low-Level Mastery):** Utilizes Shell provisioning scripts and Ansible. This path allows students to understand the "bare metal" of Linux administration, manual service orchestration, and configuration management. Mastering this level ensures the ability to operate in any legacy or highly customized environment.
+* **L'approche Vagrant (Maîtrise bas-niveau)** : Utilise des scripts de provisionnement Shell et Ansible. Cette voie permet aux étudiants de comprendre le "bare metal" de l'administration Linux, l'orchestration manuelle des services et la gestion de configuration. Maîtriser ce niveau garantit la capacité à opérer dans n'importe quel environnement hérité ou hautement personnalisé.
 
-* **Docker Approach (Modern Industry Standards):** Utilizes containerization and Docker Compose. This path aligns with current industry best practices for microservices, portability, and cloud-native deployment.
+* **L'approche Docker (Standards industriels modernes)** : Utilise la conteneurisation et Docker Compose. Cette voie s'aligne sur les meilleures pratiques actuelles de l'industrie pour les microservices, la portabilité et le déploiement cloud-native.
 
-By mastering both, students bridge the gap between understanding how things work (infrastructure fundamentals) and how things are deployed (modern DevOps automation).
+En maîtrisant les deux, les étudiants comblent le fossé entre la compréhension du fonctionnement des choses (fondamentaux de l'infrastructure) et la manière dont elles sont déployées (automatisation DevOps moderne).
 
-## What this box provides
-AkaStack delivers a Full-Stack environment based on proven industry standards, capable of hosting any modern framework.
+***
 
-### Core stack (Framework Agnostic)
-* Apache – Single HTTP entry point, SSL management, and Reverse Proxy.
+## Ce que cette box fournit
+AkaStack livre un environnement Full-Stack basé sur des standards industriels éprouvés, capable d'héberger n'importe quel framework moderne.
 
-* Backend Service – API server and business logic (compatible with PHP, Node.js, Python, Go, etc.).
+### Stack de base (Agnostique au Framework)
+* **Apache** – Point d'entrée HTTP unique, gestion SSL et Reverse Proxy.
 
-* Frontend Service – Modern UI (compatible with React, Vue, Angular, Svelte, etc.).
+* **Service Backend** – Serveur API et/ou logique métier (compatible PHP, Node.js, Python, Go, etc.).
 
-* Relational Database – Structured data storage (MariaDB).
+* **Service Frontend** – Interface utilisateur moderne (compatible React, Vue, Angular, Svelte, etc.).
 
-* NoSQL Database – Document-oriented data storage (MongoDB).
+* **Base de données relationnelle** – Stockage de données structurées (MariaDB).
 
-* Caching & Queuing – Cache management and background task queuing (Redis).
+* **Base de données NoSQL** – Stockage orienté documents (MongoDB).
 
-### Process management
-* Supervisor – Supervision of background processes (queues, workers).
+* **Cache & Queuing** – Gestion du cache et des files d'attente de tâches (Redis).
 
-* PM2 – Runtime management for JavaScript/SSR services.
+### Gestion des processus
 
-### Tooling & observability
-* API Documentation – Test interface and entry-point documentation (Swagger UI).
+**PM2** – Gestion du runtime pour les services JavaScript/SSR.
 
-* MailHog – Interception and testing of local email flows.
+### Outils & Observabilité
+* **Documentation API** – Interface de test et documentation des points d'entrée (Swagger UI).
 
-* Database Administration – Simplified data access (phpMyAdmin / Mongo Express).
+* **MailHog** – Interception et test des flux d'emails locaux.
 
-* Quality & automation
-* GitHub Actions CI – Automated validation on every commit.
+* **Administration DB** – Accès simplifié aux données (phpMyAdmin / Mongo Express).
 
-* Static Analysis – Integrated linters and code analyzers.
+## Philosophie d'architecture
+Cette box impose des principes d'ingénierie non négociables :
 
-* Versioning Tooling – Automated releases and CHANGELOG generation.
+* **Une responsabilité par service** : Chaque composant est isolé.
 
-### Architecture philosophy
-This box enforces non-negotiable engineering principles:
+* **Aucun processus manuel en arrière-plan** : Tout processus doit être supervisé.
 
-* One responsibility per service: Every component is isolated.
+* **Parité avec la production** : Aucun raccourci de développement n'est autorisé à fuiter vers la production.
 
-* No manual background processes: Every process must be supervised.
+* **Séparation de l'infrastructure** : Le code applicatif et la configuration serveur vivent dans des cycles de vie distincts.
 
-* Production Parity: No development shortcuts allowed to leak into production.
-
-* Infrastructure separation: Application code and server configuration live in separate lifecycles.
-
-## High-level flow:
+### Flux de haut niveau :
 ```text
 Browser
 ↓
@@ -83,38 +77,44 @@ Apache (reverse proxy)
 ├── mail.(domain.tld) → Email testing interface
 ```
 
-## Repository responsibilities
-This repository is the heart of orchestration. It does not contain business code, but the infrastructure intelligence:
+***
 
-* Vagrant / VirtualBox & Docker configuration.
+## Responsabilités du dépôt
+Ce dépôt est le cœur de l'orchestration. Il ne contient pas de code métier, mais l'intelligence de l'infrastructure :
 
-* Automated provisioning scripts (Shell & Ansible).
+**Configuration Vagrant / VirtualBox & Docker.**
 
-* Service configuration (Apache, Redis, etc.).
+**Scripts de provisionnement automatisés (Shell & Ansible).**
 
-* Operational documentation and onboarding guides.
+**Configuration des services (Apache, Redis, etc.).**
 
-Applications (Frontend & Backend) are integrated via dedicated repositories (typically as Git submodules), allowing for independent versioning and distinct CI pipelines.
+**Documentation opérationnelle et guides d'onboarding.**
+
+Les applications (Frontend & Backend) sont intégrées via des dépôts dédiés (généralement en tant que sous-modules Git), permettant un versionnage indépendant et des pipelines CI distincts.
 
 ## CI / Quality gates
-Continuous Integration is enforced via GitHub Actions to guarantee stack stability:
+L'Intégration Continue est proposée via GitHub Actions pour garantir la stabilité de la stack :
 
-* Static analysis of provisioning code and Ansible playbooks.
+* Analyse statique du code de provisionnement et des playbooks Ansible.
 
-* Verification of submodule consistency.
+* Vérification de la cohérence des sous-modules.
 
-* Service integration tests.
+* Tests d'intégration des services.
 
-* Fail-fast feedback: No change is validated if it breaks the environment for the team or students.
+* **Fail-fast feedback** : Aucun changement n'est validé s'il casse l'environnement pour l'équipe ou les étudiants.
 
-## Intended audience
-AkaStack is the preferred tool for:
+***
 
-* Our Students: To learn how to handle a complex stack from the ground up, moving from low-level scripts to high-level containerization.
+## Public visé
+AkaStack est l'outil privilégié pour :
 
-* Technical Leads: To ensure consistency across all developer workstations.
+* **Nos Étudiants** : Pour apprendre à gérer une stack complexe de A à Z, en passant des scripts bas-niveau à la conteneurisation de haut niveau.
 
-* Organizations: Requiring total traceability and reproducibility of their environments.
+* **Les Leads techniques** : Pour assurer la cohérence entre tous les postes de travail des développeurs.
+
+* **Les organisations** : Nécessitant une traçabilité et une reproductibilité totale de leurs environnements.
+
+***
 
 ## License
 This project is distributed under the MIT License.
