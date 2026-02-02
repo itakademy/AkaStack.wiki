@@ -116,7 +116,5 @@ AkaStack est l'outil privilégié pour :
 
 ***
 
-## License
-This project is distributed under the MIT License.
-
-You are free to use, modify, and share it.
+## Licence
+Ce projet est distribué sous licence MIT. Vous êtes libre de l'utiliser, de le modifier et de le partager.
